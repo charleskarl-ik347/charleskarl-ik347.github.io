@@ -568,3 +568,9 @@
 }
 
 
+
+/* Railway archive */
+.railway-archive, .historical-archive { margin-bottom: 32px; }
+.railway-archive select { max-width:100%; padding:8px; margin:8px 0 14px; font:inherit; }
+#railway-map { display:block; width:100%; height:clamp(340px,65vh,550px); }
+.rail-lead { line-height:1.75; }

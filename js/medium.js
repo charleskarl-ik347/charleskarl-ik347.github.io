@@ -2,11 +2,25 @@ const mediumUsername = 'ikuyakarl347';
 const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@${mediumUsername}`;
 
 fetch(apiUrl)
-  .then(res => res.json())
-  .then(data => {
-    const container = document.getElementById('medium-articles');
-    
-    const htmlContent = data.items.map(item => {
+    .then(res => {
+        if (!res.ok) {
+            throw new Error(`RSS service returned HTTP ${res.status}`);
+        }
+        return res.json();
+    })
+    .then(data => {
+        const container = document.getElementById('medium-articles');
+
+        if (data.status !== 'ok' || !Array.isArray(data.items)) {
+            throw new Error(data.message || 'Invalid RSS feed response');
+        }
+
+        if (data.items.length === 0) {
+            container.textContent = 'No Medium articles available yet.';
+            return;
+        }
+
+        const htmlContent = data.items.map(item => {
       const options = { year: 'numeric', month: 'long', day: 'numeric' };
       const date = new Date(item.pubDate).toLocaleDateString('en-US', options);
 

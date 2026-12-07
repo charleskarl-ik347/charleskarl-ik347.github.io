@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Railway Design Archive | Charles Yen</title>
+        <link rel="stylesheet" href="css/stylemain.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+    <body>
+        <header class="masthead">
+            <div class="masthead-inner">
+                <a class="site-title" href="index.html">Charles Yen</a>
+
+                <nav class="masthead-nav">
+                    <ul class="nav-links">
+                        <li><a href="index.html#aboutme">About Me</a></li>
+                        <li><a href="blog.html">Blog Posts</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="rail.html">Railway Design Archive</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main class="main">
+            <div class="page-container">
+                <aside class="sidebar">
+                    
+                        <img src="images/biophoto.jpg" alt="Profile" class="profile-img">
+                        <!--<img src="https://github.com/charleskarl-ik347.png" alt="GitHub Profile Photo" width="200" class="profile-img">-->
+                        <h1 class="sidebar-name">Charles Yen</h1>
+                        <p class="sidebar-bio">Physics enthusiast, Transit Lover, Coding hobbyist.</p>
+
+                        <ul class="sidebar-links">
+                            <li><i class="fas fa-map-marker-alt"></i> Taiwan</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:charles.cy.yen@gmail.com">charles.cy.yen@gmail.com</a></li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/charleskarl-ik347" target="_blank">GitHub</a></li>
+                            <li><i class="fab fa-twitter"></i> <a href="https://x.com/carl2sikuyakyen" target="_blank">Twitter</a></li>
+                        </ul>
+                    
+                </aside>
+               
+                <section class="maincontent">
+                    <section class="railway-archive">
+                        <h1>Railway Design Archive</h1>
+                        <p class="rail-lead">An independent railway network design project, developed from 2021 to 2025. What began as drawing routes became an exploration of transport systems, railway operations and the physics behind train motion.</p>
+                        <h2>Network evolution</h2><p>Explore nine saved network iterations in their original sequence. The latest is displayed by default. These are fictional proposals, not official transport maps.</p>
+
+                        <label for="map-selector">Select a network:</label>
+                        <select id="map-selector"></select>
+
+                        <iframe id="railway-map" title="Historical railway network" width="100%" height="550" style="border: 0;" loading="lazy">
+                        </iframe>
+                        <p><a id="map-open" target="_blank" rel="noopener noreferrer">Open selected map in Google My Maps ↗</a></p><noscript>Enable JavaScript to switch between the archived networks.</noscript>
+                    </section>
+                    <script src="js/railways.js"></script>
+                    <section class="historical-archive">
+                        <h2>Taikyu — Original Website</h2>
+                        <p>Historical website · 2022–2024</p>
+                        <p>An archived website of my fictional railway company Taikyu, preserved as part of my earlier railway network planning projects. The restored Japanese-language site retains its original company branding, graphics and fictional operating information.</p>
+                        <a href="archive/taikyu-rail/web/index.html" target="_blank" rel="noopener noreferrer">Visit historical website ↗</a>
+                </section>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section social">
+                    <h4>Connect</h4>
+                    <ul class="social-links">
+                        <li><a href="https://github.com/charleskarl-ik347" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section motto">
+                    <p><em>“Curiosity in motion.”</em></p>
+                    <p>&copy; 2026 Charles (K@sak). All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        
+    </body>
+</html>
