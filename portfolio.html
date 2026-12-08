@@ -4,7 +4,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Portfolio - Charles</title>
         <link rel="stylesheet" href="css/stylemain.css">
+        <link rel="stylesheet" href="css/portfolio.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <script src="js/portfolio.js" defer></script>
     </head>
     <body>
         <header class="masthead">
@@ -64,70 +66,117 @@
 
                      -->
                     <h1 class="page__title">Portfolio</h1>
-                    <div class="list__item">
-                        <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-                            <div class="archive__media">
-                                <img src="images/urtcpresent.avif" alt="URTC 2026 Presentation" itemprop="image" style="width: 220px; height: auto;">
-                            </div>
-                            <div class="archive__content">
-                                <h2 class="archive__item-title" itemprop="headline">
-                                    Evidence Mapping of OPM-MEG and SQUID-MEG Readiness for Mild Traumatic Brain Injury — MIT IEEE URTC
-                                </h2>
-                                <p class="archive__item-excerpt" itemprop="description">
-                                    As a co-first author, I conducted a comparative evidence-mapping study evaluating the clinical readiness of OPM-MEG and SQUID-MEG for mild traumatic brain injury (mTBI) detection.
-                                    I reviewed and verified 39 scientific and technical sources, examining pathological slowing, alpha-band disruption, phase-amplitude coupling,and MEG system performance.
-                                    Our study identified gaps between the technical capabilities of OPM-MEG and the clinical evidence required for its use in mTBI assessment.
-                                    <br> <br>
-                                    <strong>Current Status:</strong> Presented at IEEE MIT URTC 2026. IEEE Xplore publication pending. 
-                                </p>
-                                <p>
-                                    <small>
-                                        Co-First Author · 2026
-                                    </small>    
-                                </p>
-                            </div>
-                        </article>
-                        <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">     
-                            <div class="archive__media">
-                                <a href="https://gravwaves.onrender.com/" target="_blank" rel="permalink">
-                                    <img src="images/Gravwavesoverview.png" alt="Gravitational Waves Simulation" itemprop="image" style="width: 220px; height: 132px;">
-                                </a>
-                            </div>
-                            <div class="archive__content">
-                                <h2 class="archive__item-title" itemprop="headline">
-                                    <a href="https://gravwaves.onrender.com/" target="_blank" rel="permalink">Gravitational Waves Simulation</a>
-                                </h2>
-                                <p class="archive__item-excerpt" itemprop="description">
-                                    A project from my AP Calculus BC Class to demonstrate Fourier Analysis on Grvaitaional Waves.
-                                    In this case, I had generate a simple chirp signals, use numpy to perform a Fourier Transform, and then plot the results using Javascript.  I later expanded the project to incorporate publicly available gravitational-wave data from the Gravitational Wave Open Science Center (GWOSC). This project was hosted by using render.
-                                </p>
-                                <p>
-                                <a href="https://gravwaves.onrender.com/" target="_blank" rel="noopener noreferrer">
-                                    Live Demo ↗
-                                </a>
-                                |
-                                <a href="https://github.com/charleskarl-ik347/GravWaves" target="_blank" rel="noopener noreferrer">
-                                    GitHub Repository ↗
-                                </a>
-                                </p>
-                            </div>
-                        </article>
-                        <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-                            <div class="archive__media">
-                                <a href="files/Computational_Optics.pdf" target="_blank" rel="permalink">
-                                    <img src="images/tracepro.avif" alt="Computational Optics Slides" itemprop="image" style="width: 220px; height: 132px;">
-                                </a>
-                            </div>
-                            <div class="archive__content">
-                                <h2 class="archive__item-title" itemprop="headline">
-                                    <a href="files/Computational_Optics.pdf" target="_blank" rel="permalink">Computational Optics</a>
-                                </h2>
-                                <p class="archive__item-excerpt" itemprop="description">
-                                    Through R&D experience, I explored numerical modeling of optical and thermal systems, examining how mathematical assumptions, discretization, and boundary conditions influence simulation results.
-                                    I later prepared a technical presentation introducing computational optics, including ray and wave optics, finite-difference time-domain methods, and numerical stability.
-                                </p>
-                            </div>
-                        </article>                        
+                    <div class="portfolio-controls">
+
+                        <div class="portfolio-search">
+                            <label for="portfolio-search">Search</label>
+                            <input
+                                type="search"
+                                id="portfolio-search"
+                                placeholder="Search projects..."
+                            >
+                        </div>
+                    
+                        <div class="portfolio-filter">
+                            <label for="portfolio-category">Category</label>
+                            <select id="portfolio-category">
+                                <option value="all">All categories</option>
+                                <option value="research">Research</option>
+                                <option value="physics">Physics</option>
+                                <option value="optics">Optics</option>
+                                <option value="software">Software</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="railway">Railway</option>
+                            </select>
+                        </div>
+                    
+                        <div class="portfolio-sort">
+                            <label for="portfolio-sort">Sort by</label>
+                            <select id="portfolio-sort">
+                                <option value="featured">Featured</option>
+                                <option value="newest">Newest first</option>
+                                <option value="oldest">Oldest first</option>
+                                <option value="az">Title (A-Z)</option>
+                                <option value="za">Title (Z-A)</option>
+                            </select>
+                        </div>
+                    
+                        <button type="button" id="portfolio-reset">
+                            Reset
+                        </button>
+                    
+                    </div>
+                    
+                    <p id="portfolio-count" aria-live="polite"></p>
+                    
+                    <p id="portfolio-empty" hidden>
+                        No matching projects found.
+                    </p>
+                    <div id="portfolio-list">
+                        <div class="list__item">
+                            <article class="archive__item"data-category="research physics optics"data-date="2026-08"data-keywords="MEG OPM SQUID quantum sensing magnetometry mTBI"itemscopeitemtype="http://schema.org/CreativeWork">
+                                <div class="archive__media">
+                                    <img src="images/urtcpresent.avif" alt="URTC 2026 Presentation" itemprop="image" style="width: 220px; height: auto;">
+                                </div>
+                                <div class="archive__content">
+                                    <h2 class="archive__item-title" itemprop="headline">
+                                        Evidence Mapping of OPM-MEG and SQUID-MEG Readiness for Mild Traumatic Brain Injury — MIT IEEE URTC
+                                    </h2>
+                                    <p class="archive__item-excerpt" itemprop="description">
+                                        As a co-first author, I conducted a comparative evidence-mapping study evaluating the clinical readiness of OPM-MEG and SQUID-MEG for mild traumatic brain injury (mTBI) detection.
+                                        I reviewed and verified 39 scientific and technical sources, examining pathological slowing, alpha-band disruption, phase-amplitude coupling,and MEG system performance.
+                                        Our study identified gaps between the technical capabilities of OPM-MEG and the clinical evidence required for its use in mTBI assessment.
+                                        <br> <br>
+                                        <strong>Current Status:</strong> Presented at IEEE MIT URTC 2026. IEEE Xplore publication pending. 
+                                    </p>
+                                    <p>
+                                        <small>
+                                            Co-First Author · 2026
+                                        </small>    
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="archive__item"data-category="software physics"data-date="2026"data-keywords="Python Flask Plotly NumPy FFT LIGO GWOSC"itemscopeitemtype="http://schema.org/CreativeWork">
+                                <div class="archive__media">
+                                    <a href="https://gravwaves.onrender.com/" target="_blank" rel="permalink">
+                                        <img src="images/Gravwavesoverview.png" alt="Gravitational Waves Simulation" itemprop="image" style="width: 220px; height: 132px;">
+                                    </a>
+                                </div>
+                                <div class="archive__content">
+                                    <h2 class="archive__item-title" itemprop="headline">
+                                        <a href="https://gravwaves.onrender.com/" target="_blank" rel="permalink">Gravitational Waves Simulation</a>
+                                    </h2>
+                                    <p class="archive__item-excerpt" itemprop="description">
+                                        A project from my AP Calculus BC Class to demonstrate Fourier Analysis on Grvaitaional Waves.
+                                        In this case, I had generate a simple chirp signals, use numpy to perform a Fourier Transform, and then plot the results using Javascript.  I later expanded the project to incorporate publicly available gravitational-wave data from the Gravitational Wave Open Science Center (GWOSC). This project was hosted by using render.
+                                    </p>
+                                    <p>
+                                    <a href="https://gravwaves.onrender.com/" target="_blank" rel="noopener noreferrer">
+                                        Live Demo ↗
+                                    </a>
+                                    |
+                                    <a href="https://github.com/charleskarl-ik347/GravWaves" target="_blank" rel="noopener noreferrer">
+                                        GitHub Repository ↗
+                                    </a>
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="archive__item"data-category="research physics optics"data-date="2026-08"data-keywords="FDTD ray tracing wave optics TracePro differentiation"itemscopeitemtype="http://schema.org/CreativeWork">                                <div class="archive__media">
+                                    <a href="files/Computational_Optics.pdf" target="_blank" rel="permalink">
+                                        <img src="images/tracepro.avif" alt="Computational Optics Slides" itemprop="image" style="width: 220px; height: 132px;">
+                                    </a>
+                                </div>
+                                <div class="archive__content">
+                                    <h2 class="archive__item-title" itemprop="headline">
+                                        <a href="files/Computational_Optics.pdf" target="_blank" rel="permalink">Computational Optics</a>
+                                    </h2>
+                                    <p class="archive__item-excerpt" itemprop="description">
+                                        Through R&D experience, I explored numerical modeling of optical and thermal systems, examining how mathematical assumptions, discretization, and boundary conditions influence simulation results.
+                                        I later prepared a technical presentation introducing computational optics, including ray and wave optics, finite-difference time-domain methods, and numerical stability.
+                                    </p>
+                                </div>
+                            </article>                        
+                        </div>
                     </div>
                 </section>
             </div>
